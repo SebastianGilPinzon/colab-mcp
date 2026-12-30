@@ -9,7 +9,7 @@ An MCP server for controlling Google Colab from any AI coding agent. This fork f
 
 ## Why This Fork?
 
-Three concrete dolores that the official `googlecolab/colab-mcp` doesn't solve — and that this fork does:
+Three concrete pain points that the official `googlecolab/colab-mcp` doesn't solve — and that this fork does:
 
 1. **Invisible tools** ([#54](https://github.com/googlecolab/colab-mcp/discussions/54), [#67](https://github.com/googlecolab/colab-mcp/discussions/67), [#69](https://github.com/googlecolab/colab-mcp/discussions/69)) — only `open_colab_browser_connection` appears in most MCP clients (Claude Code, Codex, Kiro IDE). The notebook tools rely on `notifications/tools/list_changed`, which these clients ignore. Without `get_cells` in particular, the bridge is effectively write-only: an agent can add cells but can't read state back.
 2. **"Disconnected from the local Colab MCP server"** ([#84](https://github.com/googlecolab/colab-mcp/discussions/84)) — orphaned servers from prior Claude Code sessions hold ports that your browser tab still points at. Reconnecting from the tab silently fails.
